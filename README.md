@@ -23,8 +23,6 @@
 SuperAgent is Playwright supercharged with AI. No more brittle scripts, just powerful natural language commands.
 Just looking for scalable headless browsers or scraping infra? Go to [Hyperbrowser](https://app.hyperbrowser.ai/) to get started for free!
 
-View SuperAgent docs here: https://www.hyperbrowser.ai/docs/hyperagent/introduction
-
 ### Features
 
 - 🤖 **AI Commands**: Simple APIs like `page.ai()`, `page.extract()` and `executeTask()` for any AI automation
