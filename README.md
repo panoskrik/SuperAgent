@@ -6,201 +6,17 @@
   </p>
 
   <p align="center">
-    <a href="https://www.npmjs.com/package/@hyperbrowser/agent">
-      <img src="https://img.shields.io/npm/v/@hyperbrowser/agent?style=flat-square" alt="npm version" />
+    <a href="https://www.npmjs.com/package/superagent">
+      <img src="https://img.shields.io/npm/v/superagent?style=flat-square" alt="npm version" />
     </a>
     <a href="https://github.com/panoskrik/SuperAgent/blob/main/LICENSE">
-      <img src="https://img.shields.io/npm/l/@hyperbrowser/agent?style=flat-square" alt="license" />
+      <img src="https://img.shields.io/npm/l/superagent?style=flat-square" alt="license" />
     </a>
     <a href="https://discord.gg/zsYzsgVRjh" style="text-decoration:none;">
       <img alt="Discord" src="https://img.shields.io/discord/1313014141165764619?style=flat-square&color=blue">
     </a>
   </p>
 </div>
-
-## Overview
-
-SuperAgent is Playwright supercharged with AI. No more brittle scripts, just powerful natural language commands.
-Just looking for scalable headless browsers or scraping infra? Go to [Hyperbrowser](https://app.hyperbrowser.ai/) to get started for free!
-
-### Features
-
-- 🤖 **AI Commands**: Simple APIs like `page.ai()`, `page.extract()` and `executeTask()` for any AI automation
-- ⚡ **Fallback to Regular Playwright**: Use regular Playwright when AI isn't needed
-- 🥷 **Stealth Mode** – Avoid detection with built-in anti-bot patches
-- ☁️ **Cloud Ready** – Instantly scale to hundreds of sessions via [Hyperbrowser](https://app.hyperbrowser.ai/)
-- 🔌 **MCP Client** – Connect to tools like Composio for full workflows (e.g. writing web data to Google Sheets)
-- 📼 **Action Caching** – Record and replay workflows deterministically without LLM calls
-
-## Quick Start
-
-### Installation
-
-```bash
-# Using npm
-npm install @hyperbrowser/agent
-
-# Using yarn
-yarn add @hyperbrowser/agent
-```
-
-### CLI
-
-```bash
-$ npx @hyperbrowser/agent -c "Find a route from Miami to New Orleans, and provide the detailed route information."
-```
-
-<p align="center">
-  <img src="assets/flight-schedule.gif" alt="SuperAgent Demo"/>
-</p>
-
-The CLI supports options for debugging or using hyperbrowser instead of a local browser
-
-```bash
--d, --debug                       Enable debug mode
--c, --command <task description>  Command to run
---hyperbrowser                    Use Hyperbrowser for the browser provider
-```
-
-### Library
-
-```typescript
-import { SuperAgent } from "@hyperbrowser/agent";
-import { z } from "zod";
-
-// Initialize the agent
-const agent = new SuperAgent({
-  llm: {
-    provider: "openai",
-    model: "gpt-4o",
-  },
-});
-
-// Execute a task
-const result = await agent.executeTask(
-  "Navigate to amazon.com, search for 'laptop', and extract the prices of the first 5 results"
-);
-console.log(result.output);
-
-// Use page.ai, page.perform, and page.extract
-const page = await agent.newPage();
-await page.goto("https://flights.google.com", { waitUntil: "load" });
-await page.ai("search for flights from Rio to LAX from July 16 to July 22");
-await page.perform("click the search button");
-const res = await page.extract(
-  "give me the flight options",
-  z.object({
-    flights: z.array(
-      z.object({
-        price: z.number(),
-        departure: z.string(),
-        arrival: z.string(),
-      })
-    ),
-  })
-);
-console.log(res);
-
-// Clean up
-await agent.closeAgent();
-```
-
-## Two Modes of Operation
-
-SuperAgent provides two complementary APIs optimized for different use cases:
-
-### 🎯 `page.perform()` - Single Granular Actions
-
-> `page.aiAction()` is deprecated and remains available as an alias; prefer `page.perform()` going forward.
-
-**Best for**: Single, specific actions like "click login", "fill email with test@example.com"
-
-**Advantages**:
-- ⚡ **Fast** - Uses accessibility tree (no screenshots)
-- 💰 **Cheap** - Single LLM call per action
-- 🎯 **Reliable** - Direct element finding and execution
-- 📊 **Efficient** - Text-based DOM analysis with automatic ad-frame filtering
-
-**Example**:
-```typescript
-const page = await agent.newPage();
-await page.goto("https://example.com/login");
-
-// Fast, reliable single actions
-await page.perform("fill email with user@example.com");
-await page.perform("fill password with mypassword");
-await page.perform("click the login button");
-```
-
-### 🧠 `page.ai()` - Complex Multi-Step Tasks
-
-**Best for**: Complex workflows requiring multiple steps and visual context
-
-**Advantages**:
-
-- 🖼️ **Visual Understanding** - Can use screenshots with element overlays
-- 🎭 **Complex Tasks** - Handles multi-step workflows automatically
-- 🧠 **Context-Aware** - Better at understanding page layout and relationships
-- 🔄 **Adaptive** - Can adjust strategy based on page state
-
-**Parameters**:
-
-- `useDomCache` (boolean): Reuse DOM snapshots for speed
-- `enableVisualMode` (boolean): Enable screenshots and overlays (default: false)
-
-**Example**:
-
-```typescript
-const page = await agent.newPage();
-await page.goto("https://flights.google.com");
-
-// Complex task with multiple steps handled automatically
-await page.ai("search for flights from Miami to New Orleans on July 16", {
-  useDomCache: true,
-});
-```
-
-### 🎨 Mix and Match
-
-Combine both APIs for optimal performance:
-
-```typescript
-// Use perform for fast, reliable individual actions
-await page.perform("click the search button");
-await page.perform("type laptop into search");
-
-// Use ai() for complex, multi-step workflows
-await page.ai("filter results by price under $1000 and sort by rating");
-
-// Extract structured data
-const products = await page.extract(
-  "get the top 5 products",
-  z.object({
-    products: z.array(z.object({ name: z.string(), price: z.number() }))
-  })
-);
-```
-
-## ☁️ Cloud
-
-You can scale SuperAgent with cloud headless browsers using Hyperbrowser
-
-1. Get a free api key from [Hyperbrowser](https://app.hyperbrowser.ai/)
-2. Add it to your env as `HYPERBROWSER_API_KEY`
-3. Set your `browserProvider` to `"Hyperbrowser"`
-
-```typescript
-const agent = new SuperAgent({
-  browserProvider: "Hyperbrowser",
-});
-
-const response = await agent.executeTask(
-  "Go to hackernews, and list me the 5 most recent article titles"
-);
-
-console.log(response);
-await agent.closeAgent();
-```
 
 ## Usage Guide
 
@@ -428,7 +244,7 @@ Example cache entry:
 Replay a recorded session using `runFromActionCache()`. It attempts XPath-based execution first (no LLM calls), falling back to LLM only if the page structure has changed:
 
 ```typescript
-import { ActionCacheOutput } from "@hyperbrowser/agent";
+import { ActionCacheOutput } from "superagent";
 import fs from "fs";
 
 // Load a previously saved action cache
