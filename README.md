@@ -505,9 +505,3 @@ We welcome contributions to SuperAgent! Here's how you can help:
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## Support
-
-- 📚 [Documentation](https://docs.hyperbrowser.ai/hyperagent/introduction)
-- 💬 [Discord Community](https://discord.gg/zsYzsgVRjh)
-- 🐛 [Issue Tracker](https://github.com/panoskrik/SuperAgent/issues)
-- 📧 [Email Support](mailto:info@hyperbrowser.ai)
