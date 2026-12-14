@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/hyperagent-banner.png" alt="Hyperagent Banner" width="800"/>
+  <img src="assets/hyperagent-banner.png" alt="SuperAgent Banner" width="800"/>
 
   <p align="center">
     <strong>Intelligent Browser Automation with LLMs</strong>
@@ -9,24 +9,21 @@
     <a href="https://www.npmjs.com/package/@hyperbrowser/agent">
       <img src="https://img.shields.io/npm/v/@hyperbrowser/agent?style=flat-square" alt="npm version" />
     </a>
-    <a href="https://github.com/hyperbrowserai/hyperagent/blob/main/LICENSE">
+    <a href="https://github.com/panoskrik/SuperAgent/blob/main/LICENSE">
       <img src="https://img.shields.io/npm/l/@hyperbrowser/agent?style=flat-square" alt="license" />
     </a>
     <a href="https://discord.gg/zsYzsgVRjh" style="text-decoration:none;">
       <img alt="Discord" src="https://img.shields.io/discord/1313014141165764619?style=flat-square&color=blue">
-    </a>
-    <a href="https://x.com/AkshayShekhaw12">
-      <img alt="X (formerly Twitter) Follow" src="https://img.shields.io/twitter/follow/AkshayShekhaw12?style=social">
     </a>
   </p>
 </div>
 
 ## Overview
 
-Hyperagent is Playwright supercharged with AI. No more brittle scripts, just powerful natural language commands.
+SuperAgent is Playwright supercharged with AI. No more brittle scripts, just powerful natural language commands.
 Just looking for scalable headless browsers or scraping infra? Go to [Hyperbrowser](https://app.hyperbrowser.ai/) to get started for free!
 
-View HyperAgent docs here: https://www.hyperbrowser.ai/docs/hyperagent/introduction
+View SuperAgent docs here: https://www.hyperbrowser.ai/docs/hyperagent/introduction
 
 ### Features
 
@@ -56,7 +53,7 @@ $ npx @hyperbrowser/agent -c "Find a route from Miami to New Orleans, and provid
 ```
 
 <p align="center">
-  <img src="assets/flight-schedule.gif" alt="Hyperagent Demo"/>
+  <img src="assets/flight-schedule.gif" alt="SuperAgent Demo"/>
 </p>
 
 The CLI supports options for debugging or using hyperbrowser instead of a local browser
@@ -70,11 +67,11 @@ The CLI supports options for debugging or using hyperbrowser instead of a local 
 ### Library
 
 ```typescript
-import { HyperAgent } from "@hyperbrowser/agent";
+import { SuperAgent } from "@hyperbrowser/agent";
 import { z } from "zod";
 
 // Initialize the agent
-const agent = new HyperAgent({
+const agent = new SuperAgent({
   llm: {
     provider: "openai",
     model: "gpt-4o",
@@ -112,7 +109,7 @@ await agent.closeAgent();
 
 ## Two Modes of Operation
 
-HyperAgent provides two complementary APIs optimized for different use cases:
+SuperAgent provides two complementary APIs optimized for different use cases:
 
 ### 🎯 `page.perform()` - Single Granular Actions
 
@@ -188,14 +185,14 @@ const products = await page.extract(
 
 ## ☁️ Cloud
 
-You can scale HyperAgent with cloud headless browsers using Hyperbrowser
+You can scale SuperAgent with cloud headless browsers using Hyperbrowser
 
 1. Get a free api key from [Hyperbrowser](https://app.hyperbrowser.ai/)
 2. Add it to your env as `HYPERBROWSER_API_KEY`
 3. Set your `browserProvider` to `"Hyperbrowser"`
 
 ```typescript
-const agent = new HyperAgent({
+const agent = new SuperAgent({
   browserProvider: "Hyperbrowser",
 });
 
@@ -235,12 +232,12 @@ await agent.closeAgent();
 
 ### Output Schema Definition
 
-HyperAgent can extract data in a specified schema. The schema can be passed in at a per-task level
+SuperAgent can extract data in a specified schema. The schema can be passed in at a per-task level
 
 ```typescript
 import { z } from "zod";
 
-const agent = new HyperAgent();
+const agent = new SuperAgent();
 const agentResponse = await agent.executeTask(
   "Navigate to imdb.com, search for 'The Matrix', and extract the director, release year, and rating",
   {
@@ -265,11 +262,11 @@ await agent.closeAgent();
 
 ### Using Different LLM Providers
 
-Hyperagent supports multiple LLM providers with native SDKs for better performance and reliability.
+SuperAgent supports multiple LLM providers with native SDKs for better performance and reliability.
 
 ```typescript
 // Using OpenAI
-const agent = new HyperAgent({
+const agent = new SuperAgent({
   llm: {
     provider: "openai",
     model: "gpt-4o",
@@ -277,7 +274,7 @@ const agent = new HyperAgent({
 });
 
 // Using Anthropic's Claude
-const agent = new HyperAgent({
+const agent = new SuperAgent({
   llm: {
     provider: "anthropic",
     model: "claude-sonnet-4-0",
@@ -285,7 +282,7 @@ const agent = new HyperAgent({
 });
 
 // Using Google Gemini
-const agent = new HyperAgent({
+const agent = new SuperAgent({
   llm: {
     provider: "gemini",
     model: "gemini-2.5-flash",
@@ -293,7 +290,7 @@ const agent = new HyperAgent({
 });
 
 // Using DeepSeek
-const agent = new HyperAgent({
+const agent = new SuperAgent({
   llm: {
     provider: "deepseek",
     model: "deepseek-chat",
@@ -303,13 +300,13 @@ const agent = new HyperAgent({
 
 ### MCP Support
 
-HyperAgent functions as a fully functional MCP client. For best results, we recommend using
+SuperAgent functions as a fully functional MCP client. For best results, we recommend using
 `gpt-4o` as your LLM.
 
-Here is an example which reads from wikipedia, and inserts information into a google sheet using the composio Google Sheet MCP. For the full example, see [here](https://github.com/hyperbrowserai/HyperAgent/tree/main/examples/mcp/google-sheets/most-populated-states.ts)
+Here is an example which reads from wikipedia, and inserts information into a google sheet using the composio Google Sheet MCP. For the full example, see [here](https://github.com/panoskrik/SuperAgent/tree/main/examples/mcp/google-sheets/most-populated-states.ts)
 
 ```typescript
-const agent = new HyperAgent({
+const agent = new SuperAgent({
   llm: llm,
   debug: true,
 });
@@ -341,7 +338,7 @@ await agent.closeAgent();
 
 ### Custom Actions
 
-HyperAgent's capabilities can be extended with custom actions. Custom actions require 3 things:
+SuperAgent's capabilities can be extended with custom actions. Custom actions require 3 things:
 
 - type: Name of the action. Should be something descriptive about the action.
 - actionParams: A zod object describing the parameters that the action may consume.
@@ -379,7 +376,7 @@ export const RunSearchActionDefinition: AgentActionDefinition = {
   },
 };
 
-const agent = new HyperAgent({
+const agent = new SuperAgent({
   customActions: [RunSearchActionDefinition],
 });
 
@@ -390,7 +387,7 @@ const result = await agent.executeTask(
 
 ## 📼 Action Caching
 
-HyperAgent automatically records every action during `page.ai()` runs, capturing XPaths, frame indices, and execution details. This enables deterministic replay without LLM calls—perfect for regression testing, CI pipelines, and cost optimization.
+SuperAgent automatically records every action during `page.ai()` runs, capturing XPaths, frame indices, and execution details. This enables deterministic replay without LLM calls—perfect for regression testing, CI pipelines, and cost optimization.
 
 ### How It Works
 
@@ -441,7 +438,7 @@ const cache: ActionCacheOutput = JSON.parse(
   fs.readFileSync("action-cache.json", "utf-8")
 );
 
-const agent = new HyperAgent();
+const agent = new SuperAgent();
 const page = await agent.newPage();
 
 // Replay the cached actions
@@ -484,9 +481,9 @@ This produces a script using typed helper methods like `performClick()`, `perfor
 
 ## CDP First
 
-HyperAgent speaks Chrome DevTools Protocol natively. Element lookup, scrolling, typing, frame management, and screenshots all go through CDP so every action has exact coordinates, execution contexts, and browser events. This allows for more custom commands and deep iframe tracking.
+SuperAgent speaks Chrome DevTools Protocol natively. Element lookup, scrolling, typing, frame management, and screenshots all go through CDP so every action has exact coordinates, execution contexts, and browser events. This allows for more custom commands and deep iframe tracking.
 
-HyperAgent integrates seamlessly with Playwright, so you can still use familiar commands, while the actions take full advantage of native CDP protocol with fast locators and advanced iframe tracking.
+SuperAgent integrates seamlessly with Playwright, so you can still use familiar commands, while the actions take full advantage of native CDP protocol with fast locators and advanced iframe tracking.
 
 **Key Features:**
 
@@ -500,7 +497,7 @@ The CDP layer is still evolving—expect rapid polish (and the occasional sharp 
 
 ## Contributing
 
-We welcome contributions to Hyperagent! Here's how you can help:
+We welcome contributions to SuperAgent! Here's how you can help:
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
@@ -512,5 +509,5 @@ We welcome contributions to Hyperagent! Here's how you can help:
 
 - 📚 [Documentation](https://docs.hyperbrowser.ai/hyperagent/introduction)
 - 💬 [Discord Community](https://discord.gg/zsYzsgVRjh)
-- 🐛 [Issue Tracker](https://github.com/hyperbrowserai/HyperAgent/issues)
+- 🐛 [Issue Tracker](https://github.com/panoskrik/SuperAgent/issues)
 - 📧 [Email Support](mailto:info@hyperbrowser.ai)
